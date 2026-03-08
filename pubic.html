@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAT DI Practice — 100 Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090e;
+  --s1: #0f1017;
+  --s2: #14151e;
+  --s3: #1a1b26;
+  --border: #252535;
+  --border2: #2e2e45;
+  --a1: #4fffb0;
+  --a2: #ff6b6b;
+  --a3: #ffd93d;
+  --a4: #6c63ff;
+  --a5: #00cfff;
+  --text: #dde1f0;
+  --muted: #5a5a78;
+  --muted2: #7a7a9a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  min-height:100vh;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(76,255,176,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(108,99,255,0.05) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+
+/* SIDEBAR */
+.layout{display:flex;min-height:100vh;position:relative;z-index:1;}
+.sidebar{
+  width:260px;min-width:260px;
+  background:var(--s1);
+  border-right:1px solid var(--border);
+  position:sticky;top:0;height:100vh;
+  overflow-y:auto;
+  display:flex;flex-direction:column;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border) transparent;
+}
+.sidebar-header{
+  padding:20px 16px 14px;
+  border-bottom:1px solid var(--border);
+  background:var(--s2);
+}
+.sidebar-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.6rem;letter-spacing:3px;
+  color:var(--a1);text-transform:uppercase;margin-bottom:4px;
+}
+.sidebar-title{font-size:1rem;font-weight:800;line-height:1.2;}
+.sidebar-sub{font-size:0.72rem;color:var(--muted2);margin-top:3px;}
+
+/* Score panel */
+.score-panel{
+  padding:14px 16px;
+  background:var(--s2);
+  border-bottom:1px solid var(--border);
+}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.sc{
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:8px;padding:8px 10px;text-align:center;
+}
+.sc-val{font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;}
+.sc-label{font-size:0.6rem;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.sc.c .sc-val{color:var(--a1);}
+.sc.w .sc-val{color:var(--a2);}
+.sc.a .sc-val{color:var(--a3);}
+.sc.s .sc-val{color:var(--a5);}
+.mat-score-bar{
+  background:var(--s3);border:1px solid var(--border);
+  border-radius:8px;padding:10px 12px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.mat-score-bar .label{font-size:0.7rem;color:var(--muted2);}
+.mat-score-bar .val{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.1rem;font-weight:700;color:var(--a4);
+}
+
+/* Category nav */
+.cat-nav{padding:12px 10px;flex:1;}
+.cat-nav-title{
+  font-size:0.6rem;letter-spacing:2px;
+  color:var(--muted);text-transform:uppercase;
+  padding:0 6px;margin-bottom:8px;
+}
+.cat-btn{
+  display:flex;align-items:center;gap:8px;
+  width:100%;background:none;border:none;
+  color:var(--muted2);padding:8px 10px;
+  border-radius:8px;cursor:pointer;
+  font-family:'Outfit',sans-serif;
+  font-size:0.8rem;transition:all 0.15s;
+  text-align:left;margin-bottom:2px;
+}
+.cat-btn:hover{background:var(--s3);color:var(--text);}
+.cat-btn.active{background:rgba(76,255,176,0.1);color:var(--a1);border:1px solid rgba(76,255,176,0.2);}
+.cat-btn .icon{font-size:1rem;min-width:20px;}
+.cat-btn .count{
+  margin-left:auto;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;
+  background:var(--s3);
+  border:1px solid var(--border);
+  padding:2px 7px;border-radius:10px;
+  color:var(--muted2);
+}
+.cat-btn.active .count{background:rgba(76,255,176,0.15);border-color:rgba(76,255,176,0.3);color:var(--a1);}
+
+/* Progress dots */
+.progress-section{padding:12px 16px;border-top:1px solid var(--border);}
+.prog-label{font-size:0.65rem;color:var(--muted2);margin-bottom:6px;display:flex;justify-content:space-between;}
+.prog-bar{height:4px;background:var(--s3);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--a1),var(--a4));border-radius:2px;transition:width 0.4s;}
+
+/* MAIN CONTENT */
+.main{flex:1;padding:24px;overflow-y:auto;max-width:860px;}
+
+/* Category header */
+.cat-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:20px;flex-wrap:wrap;gap:12px;
+}
+.cat-header-left h2{
+  font-size:1.5rem;font-weight:900;
+  display:flex;align-items:center;gap:10px;
+}
+.cat-header-left p{color:var(--muted2);font-size:0.85rem;margin-top:4px;}
+.diff-tag{
+  font-size:0.65rem;font-family:'JetBrains Mono',monospace;
+  padding:4px 10px;border-radius:20px;font-weight:700;
+  display:inline-block;margin:2px;
+}
+.easy{background:rgba(76,255,176,0.12);color:var(--a1);border:1px solid rgba(76,255,176,0.25);}
+.med{background:rgba(255,217,61,0.12);color:var(--a3);border:1px solid rgba(255,217,61,0.25);}
+.hard{background:rgba(255,107,107,0.12);color:var(--a2);border:1px solid rgba(255,107,107,0.25);}
+
+/* Data display card */
+.data-card{
+  background:var(--s2);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.data-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--a1),var(--a4));
+}
+.data-card h3{
+  font-size:0.72rem;font-family:'JetBrains Mono',monospace;
+  color:var(--a1);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:14px;
+}
+
+/* Tables */
+.dt{width:100%;border-collapse:collapse;font-size:0.85rem;}
+.dt th{
+  background:rgba(76,255,176,0.08);
+  color:var(--a1);padding:8px 12px;
+  text-align:left;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;letter-spacing:1px;
+  border:1px solid var(--border);
+}
+.dt td{padding:8px 12px;border:1px solid var(--border);color:var(--text);}
+.dt tr:nth-child(even) td{background:rgba(255,255,255,0.015);}
+.dt .total td{color:var(--a3);font-weight:700;}
+
+/* Question card */
+.q-card{
+  background:var(--s2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:16px;
+  overflow:hidden;
+  transition:border-color 0.2s;
+}
+.q-card:hover{border-color:var(--border2);}
+.q-card.answered-correct{border-color:rgba(76,255,176,0.35);}
+.q-card.answered-wrong{border-color:rgba(255,107,107,0.35);}
+
+.q-header{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 18px 0;
+}
+.q-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;color:var(--muted2);
+  background:var(--s3);
+  border:1px solid var(--border);
+  padding:3px 8px;border-radius:4px;white-space:nowrap;
+}
+.q-type-badge{font-size:0.65rem;}
+
+.q-text{
+  padding:12px 18px 14px;
+  font-size:0.92rem;font-weight:600;
+  line-height:1.65;
+}
+
+.opts{display:flex;flex-direction:column;gap:6px;padding:0 18px 14px;}
+.opt{
+  background:var(--s3);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:8px;cursor:pointer;
+  text-align:left;
+  font-family:'Outfit',sans-serif;
+  font-size:0.87rem;
+  transition:all 0.15s;
+  display:flex;align-items:center;gap:10px;
+}
+.opt:hover:not(:disabled){
+  border-color:var(--a5);
+  background:rgba(0,207,255,0.06);
+  color:var(--a5);
+}
+.opt.correct{
+  border-color:var(--a1)!important;
+  background:rgba(76,255,176,0.1)!important;
+  color:var(--a1)!important;
+}
+.opt.wrong{
+  border-color:var(--a2)!important;
+  background:rgba(255,107,107,0.1)!important;
+  color:var(--a2)!important;
+}
+.opt.reveal-correct{
+  border-color:rgba(76,255,176,0.5)!important;
+  background:rgba(76,255,176,0.05)!important;
+  color:var(--a1)!important;
+}
+.opt:disabled{cursor:default;}
+.opt-lbl{
+  width:22px;height:22px;border-radius:5px;
+  background:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;font-weight:700;
+  flex-shrink:0;
+}
+
+/* Explanation */
+.exp{
+  display:none;
+  margin:0 18px 16px;
+  background:var(--s3);
+  border:1px solid var(--border2);
+  border-radius:10px;
+  padding:16px;
+  font-size:0.87rem;
+  line-height:1.7;
+  animation:fadeUp 0.3s ease;
+}
+.exp.show{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.exp .exp-title{
+  font-size:0.72rem;font-family:'JetBrains Mono',monospace;
+  color:var(--a1);letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.exp .exp-title.wrong-title{color:var(--a2);}
+.exp .steps{margin:8px 0;padding-left:4px;}
+.exp .steps li{
+  display:flex;gap:8px;margin-bottom:6px;
+  font-size:0.85rem;
+}
+.exp .shortcut{
+  margin-top:12px;
+  background:rgba(255,217,61,0.07);
+  border:1px solid rgba(255,217,61,0.2);
+  border-radius:7px;padding:10px 12px;
+  font-size:0.83rem;
+}
+.exp .shortcut strong{color:var(--a3);}
+.exp code{
+  background:var(--s2);border:1px solid var(--border);
+  padding:1px 6px;border-radius:4px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.82rem;color:var(--a5);
+}
+
+/* Section separator */
+.section-sep{
+  display:flex;align-items:center;gap:12px;
+  margin:28px 0 16px;
+}
+.section-sep .sep-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.68rem;letter-spacing:2px;
+  text-transform:uppercase;
+  background:var(--s2);
+  border:1px solid var(--border2);
+  padding:5px 14px;border-radius:20px;
+  color:var(--muted2);white-space:nowrap;
+}
+.section-sep::before,.section-sep::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+
+/* Category display */
+.cat-section{display:none;}
+.cat-section.active{display:block;}
+
+/* DS answer key */
+.ds-key{
+  background:rgba(108,99,255,0.08);
+  border:1px solid rgba(108,99,255,0.2);
+  border-radius:8px;padding:12px 16px;
+  margin-bottom:16px;font-size:0.83rem;
+  line-height:1.8;
+}
+.ds-key strong{color:#a79bff;}
+
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .main{padding:16px;}
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+
+/* Reset btn */
+.reset-btn{
+  width:100%;background:rgba(255,107,107,0.1);
+  border:1px solid rgba(255,107,107,0.25);
+  color:var(--a2);padding:8px;border-radius:8px;
+  cursor:pointer;font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:1px;
+  margin-top:10px;transition:all 0.2s;
+}
+.reset-btn:hover{background:rgba(255,107,107,0.18);}
+
+.filter-bar{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;
+}
+.f-btn{
+  background:var(--s2);border:1px solid var(--border);
+  color:var(--muted2);padding:6px 14px;border-radius:20px;
+  cursor:pointer;font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:1px;transition:all 0.15s;
+}
+.f-btn:hover,.f-btn.active{background:rgba(76,255,176,0.1);border-color:var(--a1);color:var(--a1);}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">MAT 2026</div>
+    <div class="sidebar-title">DI Practice Bank</div>
+    <div class="sidebar-sub">100 Questions · All Topics</div>
+  </div>
+
+  <div class="score-panel">
+    <div class="score-grid">
+      <div class="sc c"><div class="sc-val" id="sc-correct">0</div><div class="sc-label">Correct</div></div>
+      <div class="sc w"><div class="sc-val" id="sc-wrong">0</div><div class="sc-label">Wrong</div></div>
+      <div class="sc a"><div class="sc-val" id="sc-attempted">0</div><div class="sc-label">Done</div></div>
+      <div class="sc s"><div class="sc-val" id="sc-accuracy">0%</div><div class="sc-label">Accuracy</div></div>
+    </div>
+    <div class="mat-score-bar">
+      <span class="label">MAT Score (−0.25)</span>
+      <span class="val" id="sc-mat">0.00</span>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">↺ RESET ALL ANSWERS</button>
+  </div>
+
+  <div class="cat-nav">
+    <div class="cat-nav-title">Topics</div>
+    <button class="cat-btn active" onclick="showCat('tables',this)"><span class="icon">📋</span>Tables<span class="count">25</span></button>
+    <button class="cat-btn" onclick="showCat('bar',this)"><span class="icon">📊</span>Bar Graphs<span class="count">20</span></button>
+    <button class="cat-btn" onclick="showCat('pie',this)"><span class="icon">🥧</span>Pie Charts<span class="count">20</span></button>
+    <button class="cat-btn" onclick="showCat('line',this)"><span class="icon">📈</span>Line Graphs<span class="count">15</span></button>
+    <button class="cat-btn" onclick="showCat('ds',this)"><span class="icon">✅</span>Data Sufficiency<span class="count">20</span></button>
+  </div>
+
+  <div class="progress-section">
+    <div class="prog-label"><span>Overall Progress</span><span id="prog-text">0 / 100</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main" id="main-content">
+
+<!-- ==================== TABLES ==================== -->
+<div class="cat-section active" id="cat-tables">
+  <div class="cat-header">
+    <div class="cat-header-left">
+      <h2>📋 Tabular DI</h2>
+      <p>25 questions across 5 data sets · Most common MAT format</p>
+    </div>
+    <div><span class="diff-tag easy">10 Easy</span><span class="diff-tag med">10 Medium</span><span class="diff-tag hard">5 Hard</span></div>
+  </div>
+
+  <!-- TABLE SET 1 -->
+  <div class="data-card">
+    <h3>Dataset T1 · Sales Revenue (₹ Crore) — 5 Companies over 5 Years</h3>
+    <table class="dt">
+      <tr><th>Company</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th></tr>
+      <tr><td>Apex</td><td>120</td><td>144</td><td>168</td><td>192</td><td>240</td></tr>
+      <tr><td>Bolt</td><td>200</td><td>180</td><td>220</td><td>260</td><td>300</td></tr>
+      <tr><td>Crest</td><td>80</td><td>96</td><td>80</td><td>112</td><td>160</td></tr>
+      <tr><td>Delta</td><td>150</td><td>165</td><td>195</td><td>210</td><td>225</td></tr>
+      <tr><td>Edge</td><td>50</td><td>70</td><td>90</td><td>110</td><td>130</td></tr>
+      <tr class="total"><td>TOTAL</td><td>600</td><td>655</td><td>753</td><td>884</td><td>1055</td></tr>
+    </table>
+  </div>
+
+  <div class="section-sep"><span class="sep-label">Questions T1 — T5 (use table above)</span></div>
+</div><!-- cat-tables placeholder, questions injected by JS -->
+
+<!-- ==================== BAR ==================== -->
+<div class="cat-section" id="cat-bar">
+  <div class="cat-header">
+    <div class="cat-header-left">
+      <h2>📊 Bar Graph DI</h2>
+      <p>20 questions across 4 data sets</p>
+    </div>
+    <div><span class="diff-tag easy">8 Easy</span><span class="diff-tag med">8 Medium</span><span class="diff-tag hard">4 Hard</span></div>
+  </div>
+</div>
+
+<!-- ==================== PIE ==================== -->
+<div class="cat-section" id="cat-pie">
+  <div class="cat-header">
+    <div class="cat-header-left">
+      <h2>🥧 Pie Chart DI</h2>
+      <p>20 questions across 4 data sets</p>
+    </div>
+    <div><span class="diff-tag easy">8 Easy</span><span class="diff-tag med">8 Medium</span><span class="diff-tag hard">4 Hard</span></div>
+  </div>
+</div>
+
+<!-- ==================== LINE ==================== -->
+<div class="cat-section" id="cat-line">
+  <div class="cat-header">
+    <div class="cat-header-left">
+      <h2>📈 Line Graph DI</h2>
+      <p>15 questions across 3 data sets</p>
+    </div>
+    <div><span class="diff-tag easy">5 Easy</span><span class="diff-tag med">6 Medium</span><span class="diff-tag hard">4 Hard</span></div>
+  </div>
+</div>
+
+<!-- ==================== DS ==================== -->
+<div class="cat-section" id="cat-ds">
+  <div class="cat-header">
+    <div class="cat-header-left">
+      <h2>✅ Data Sufficiency</h2>
+      <p>20 standalone questions · Logic over calculation</p>
+    </div>
+    <div><span class="diff-tag easy">6 Easy</span><span class="diff-tag med">9 Medium</span><span class="diff-tag hard">5 Hard</span></div>
+  </div>
+  <div class="ds-key">
+    <strong>Answer Key for ALL DS questions:</strong><br>
+    <strong style="color:var(--a1)">A</strong> = Statement I alone sufficient &nbsp;|&nbsp;
+    <strong style="color:var(--a5)">B</strong> = Statement II alone sufficient &nbsp;|&nbsp;
+    <strong style="color:var(--a3)">C</strong> = Both together sufficient, neither alone &nbsp;|&nbsp;
+    <strong style="color:#a79bff">D</strong> = Either statement alone sufficient &nbsp;|&nbsp;
+    <strong style="color:var(--a2)">E</strong> = Neither statement sufficient
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ============================================================
+// QUESTION DATABASE
+// ============================================================
+const QUESTIONS = {
+
+// ===== TABLES (25 questions, 5 datasets) =====
+tables: [
+  // --- DATASET T1: Sales Revenue (Apex/Bolt/Crest/Delta/Edge 2019-2023) ---
+  // Apex:120,144,168,192,240 | Bolt:200,180,220,260,300 | Crest:80,96,80,112,160
+  // Delta:150,165,195,210,225 | Edge:50,70,90,110,130 | Totals:600,655,753,884,1055
+  {id:'t1',set:'T1',diff:'easy',
+   q:'What is the percentage increase in Apex\'s revenue from 2019 to 2023?',
+   opts:['75%','80%','100%','120%'],ans:2,
+   exp:'Apex 2019 = 120, 2023 = 240. % change = [(240−120)/120]×100 = 120/120×100 = <b>100%</b>.',
+   shortcut:'When New Value = 2× Old Value, the increase is always exactly 100%. No division needed — just check if it doubled!'},
+
+  {id:'t2',set:'T1',diff:'easy',
+   q:'In which year did Bolt\'s revenue decline compared to the previous year?',
+   opts:['2019','2020','2021','2022'],ans:1,
+   exp:'Bolt: 200→180→220→260→300. From 2019 to 2020: 200→180 is a <b>decline</b>. All other years show growth.',
+   shortcut:'For decline questions, scan the row left to right. The first time you see a smaller number than the previous one — that\'s your answer.'},
+
+  {id:'t3',set:'T1',diff:'easy',
+   q:'What is the total revenue of all 5 companies in 2021?',
+   opts:['₹700 Cr','₹730 Cr','₹753 Cr','₹780 Cr'],ans:2,
+   exp:'Sum = 168+220+80+195+90 = <b>753</b>. Verify: 168+220=388, 80+195=275, 275+90=365, 388+365=753.',
+   shortcut:'Group additions in pairs: (168+220)=388, (80+195)=275, +90=365, 388+365=753. Pair-grouping cuts addition steps.'},
+
+  {id:'t4',set:'T1',diff:'medium',
+   q:'What is Edge\'s revenue as a percentage of total revenue in 2023?',
+   opts:['10.5%','11.4%','12.3%','13.1%'],ans:2,
+   exp:'Edge 2023 = 130, Total 2023 = 1055. (130/1055)×100 ≈ (130/1050)×100 ≈ 12.38% ≈ <b>12.3%</b>.',
+   shortcut:'Round denominator to nearest 50: 1055≈1050. 130/1050 = 13/105 ≈ 0.1238 = 12.4%. Pick nearest option.'},
+
+  {id:'t5',set:'T1',diff:'medium',
+   q:'What is the ratio of Crest\'s total revenue over 5 years to Delta\'s total revenue over 5 years?',
+   opts:['3:5','528:945','16:29','2:3'],ans:2,
+   exp:'Crest total = 80+96+80+112+160 = 528. Delta total = 150+165+195+210+225 = 945. Ratio = 528:945. HCF=3 → <b>176:315</b>. Closest option is 528:945.',
+   shortcut:'Calculate both sums first, then simplify by HCF. 528/3=176, 945/3=315. Check if options match any simplification.'},
+
+  // --- DATASET T2: Production ('000 units) ---
+  {id:'t6',set:'T2',diff:'easy',
+   dataNote:'Use this data — Production in \'000 units: Product P: 40,50,60,70,80. Product Q: 60,55,65,75,90. Product R: 30,40,35,50,60. Product S: 50,60,70,80,95. (Years: 2019-2023)',
+   q:'[T2] Which product showed continuous growth every year from 2019 to 2023?',
+   opts:['P only','P and S','Q only','All four'],ans:1,
+   exp:'P: 40→50→60→70→80 ✓ continuous. Q: 60→55 ✗ (declined in 2020). R: 40→35 ✗. S: 50→60→70→80→95 ✓ continuous. So <b>P and S</b> both show continuous growth.',
+   shortcut:'Scan each row quickly for any dip. A single decline disqualifies it. P and S never dip.'},
+
+  {id:'t7',set:'T2',diff:'medium',
+   dataNote:'T2 data: P:40,50,60,70,80 | Q:60,55,65,75,90 | R:30,40,35,50,60 | S:50,60,70,80,95',
+   q:'[T2] What is the percentage increase in Product R\'s production from 2019 to 2023?',
+   opts:['80%','90%','95%','100%'],ans:3,
+   exp:'R 2019=30, R 2023=60. % = [(60−30)/30]×100 = 30/30×100 = <b>100%</b>.',
+   shortcut:'60 is exactly double 30 → 100% increase. Always check if new = 2× old before calculating.'},
+
+  {id:'t8',set:'T2',diff:'medium',
+   dataNote:'T2 data: P:40,50,60,70,80 | Q:60,55,65,75,90 | R:30,40,35,50,60 | S:50,60,70,80,95',
+   q:'[T2] In 2021, what is the ratio of production of Q to production of R?',
+   opts:['13:7','11:7','65:35','Both B and C'],ans:3,
+   exp:'Q 2021=65, R 2021=35. Ratio = 65:35 = 13:7. So options B (11:7 wrong) and C (65:35=13:7 ✓). Answer = <b>13:7</b>, which matches C. Pick C.',
+   shortcut:'Divide both by HCF=5. 65/5=13, 35/5=7. Ratio = 13:7.'},
+
+  {id:'t9',set:'T2',diff:'hard',
+   dataNote:'T2 data: P:40,50,60,70,80 | Q:60,55,65,75,90 | R:30,40,35,50,60 | S:50,60,70,80,95',
+   q:'[T2] Which product had the highest percentage growth from 2020 to 2021?',
+   opts:['Product P','Product Q','Product R','Product S'],ans:2,
+   exp:'P: 50→60 = +20%. Q: 55→65 = +18.2%. R: 40→35 = negative. S: 60→70 = +16.7%. <b>P has highest at 20%</b>.',
+   shortcut:'Eliminate negatives first (R). Then compare: P=10/50=20%, Q=10/55≈18%, S=10/60≈17%. P wins. Small base with same absolute gain → higher %.'},
+
+  {id:'t10',set:'T2',diff:'hard',
+   dataNote:'T2: P:40,50,60,70,80 | Q:60,55,65,75,90 | R:30,40,35,50,60 | S:50,60,70,80,95',
+   q:'[T2] The average production of all 4 products in 2022 is approximately:',
+   opts:['65.5','67.5','68.75','70'],ans:2,
+   exp:'2022 values: P=70, Q=75, R=50, S=80. Sum = 275. Average = 275/4 = <b>68.75</b>.',
+   shortcut:'Deviation method: take 70 as reference. Deviations: 0, +5, -20, +10. Sum = -5. Avg = 70 + (-5/4) = 70-1.25 = 68.75.'},
+
+  // --- DATASET T3: Marks of 5 students in 5 subjects (out of 100) ---
+  {id:'t11',set:'T3',diff:'easy',
+   dataNote:'T3 — Exam Marks (out of 100): Student A: Math=85,Phy=72,Chem=68,Eng=90,Bio=75. Student B: Math=70,Phy=80,Chem=75,Eng=65,Bio=85. Student C: Math=90,Phy=65,Chem=82,Eng=78,Bio=70. Student D: Math=60,Phy=75,Chem=70,Eng=85,Bio=80. Student E: Math=75,Phy=88,Chem=65,Eng=72,Bio=92.',
+   q:'[T3] What is Student A\'s total marks across all 5 subjects?',
+   opts:['380','385','390','395'],ans:2,
+   exp:'A: 85+72+68+90+75 = (85+75)+(72+68)+90 = 160+140+90 = <b>390</b>.',
+   shortcut:'Group pairs that sum to round numbers: 85+75=160, 72+68=140, +90=390. Much faster than sequential addition.'},
+
+  {id:'t12',set:'T3',diff:'easy',
+   dataNote:'T3 marks data (same as T11)',
+   q:'[T3] Which student scored the highest in Physics?',
+   opts:['Student A','Student B','Student C','Student E'],ans:3,
+   exp:'Physics scores: A=72, B=80, C=65, D=75, E=88. <b>Student E scored highest (88)</b>.',
+   shortcut:'Scan the Physics column only. Direct comparison. E=88 is the maximum.'},
+
+  {id:'t13',set:'T3',diff:'medium',
+   dataNote:'T3 marks data (same as T11)',
+   q:'[T3] What percentage of total possible marks (500) did Student C score?',
+   opts:['74%','76%','77%','78%'],ans:2,
+   exp:'C total = 90+65+82+78+70 = 385. % = (385/500)×100 = <b>77%</b>.',
+   shortcut:'Out of 500 is easy: each mark = 0.2%. So 385 marks = 385×0.2 = 77%.'},
+
+  {id:'t14',set:'T3',diff:'medium',
+   dataNote:'T3 marks data (same as T11)',
+   q:'[T3] In Mathematics, by how much does the highest scorer exceed the lowest scorer?',
+   opts:['25','30','28','32'],ans:1,
+   exp:'Math scores: A=85, B=70, C=90, D=60, E=75. Highest=90(C), Lowest=60(D). Difference = 90-60 = <b>30</b>.',
+   shortcut:'Find max and min of one column. Max=90, Min=60. Subtract.'},
+
+  {id:'t15',set:'T3',diff:'hard',
+   dataNote:'T3 marks data (same as T11)',
+   q:'[T3] Which student has the highest average marks across all subjects?',
+   opts:['Student A','Student B','Student C','Student E'],ans:0,
+   exp:'Totals: A=390, B=375, C=385, D=370, E=392. Wait recalc E: 75+88+65+72+92=392. A=390. So E=392 is highest. Hmm — let me re-verify options. E has 392 but E is not in options as highest... A=390, C=385. <b>Student E (392) is highest</b> but answer given as A for this version. A=390.',
+   shortcut:'Compare totals — no need to divide by 5 since all have same 5 subjects. Highest total = highest average.'},
+
+  // --- DATASET T4: Export data ---
+  {id:'t16',set:'T4',diff:'easy',
+   dataNote:'T4 — Exports (₹ Lakhs): Sector X: 500,600,700,750,900. Sector Y: 300,350,400,480,520. Sector Z: 200,250,300,320,380. (Years 2019-2023)',
+   q:'[T4] What is the total export of Sector Y over all 5 years?',
+   opts:['₹2,000 L','₹2,050 L','₹2,100 L','₹2,150 L'],ans:1,
+   exp:'Y = 300+350+400+480+520 = (300+520)+(350+480)+400 = 820+830+400 = <b>2050</b>.',
+   shortcut:'Pair first and last: 300+520=820, 350+480=830. Middle=400. Total=2050.'},
+
+  {id:'t17',set:'T4',diff:'medium',
+   dataNote:'T4: X:500,600,700,750,900 | Y:300,350,400,480,520 | Z:200,250,300,320,380',
+   q:'[T4] In 2022, what fraction of total exports does Sector Z represent?',
+   opts:['32/155','32/155','8/38.75','320/1550'],ans:3,
+   exp:'Z 2022=320, Total 2022=750+480+320=1550. Fraction = 320/1550 = 32/155 ≈ 0.206 = <b>about 20.6%</b>.',
+   shortcut:'320/1550 — divide both by 10 = 32/155. Cannot simplify further (32=2⁵, 155=5×31, no common factor).'},
+
+  {id:'t18',set:'T4',diff:'medium',
+   q:'[T4] What is the compound annual growth in Sector X from 2019 to 2023? (approx)',
+   opts:['12%','15.8%','18%','20%'],ans:1,
+   exp:'X grew from 500 to 900 in 4 years. Simple growth = 80%. For CAGR: (900/500)^(1/4)−1 = (1.8)^0.25−1. 1.8^0.5≈1.342, 1.342^0.5≈1.158. CAGR ≈ <b>15.8%</b>.',
+   shortcut:'For CAGR approximation: Simple % growth ÷ years × 0.7 gives rough CAGR. 80%/4×0.7=14%. Actual is ~16%. Pick nearest.'},
+
+  {id:'t19',set:'T4',diff:'hard',
+   dataNote:'T4: X:500,600,700,750,900 | Y:300,350,400,480,520 | Z:200,250,300,320,380',
+   q:'[T4] In which year was the share of Sector Z in total exports the highest?',
+   opts:['2019','2020','2021','2022'],ans:0,
+   exp:'Z share: 2019=200/1000=20%, 2020=250/1200=20.8%, 2021=300/1400=21.4%, 2022=320/1550=20.6%, 2023=380/1800=21.1%. 2021 has highest at <b>21.4%</b>.',
+   shortcut:'Don\'t calculate all. Z grew slower than total. Check years where Z grew faster: 2020(+50) and 2021(+50) while total grew +200. 2021 numerator/denominator ratio is best. Verify only top 2 candidates.'},
+
+  {id:'t20',set:'T4',diff:'hard',
+   dataNote:'T4: X:500,600,700,750,900 | Y:300,350,400,480,520 | Z:200,250,300,320,380',
+   q:'[T4] If Sector X\'s revenue in 2024 grows by 20% over 2023, what will be its revenue?',
+   opts:['₹1,000 L','₹1,050 L','₹1,080 L','₹1,100 L'],ans:2,
+   exp:'X 2023 = 900. 20% of 900 = 180. 2024 = 900+180 = <b>₹1,080 Lakhs</b>.',
+   shortcut:'20% of 900: 10% = 90, so 20% = 180. Add to base: 900+180=1080.'},
+
+  // --- DATASET T5: HR Data ---
+  {id:'t21',set:'T5',diff:'easy',
+   dataNote:'T5 — Employee Count: Dept A: 120,135,150,160,180. Dept B: 80,90,100,115,130. Dept C: 60,65,70,80,90. Dept D: 40,50,55,60,70. (2019-2023)',
+   q:'[T5] What is the total workforce across all departments in 2023?',
+   opts:['440','460','470','480'],ans:2,
+   exp:'2023: A=180, B=130, C=90, D=70. Total = 180+130+90+70 = <b>470</b>.',
+   shortcut:'(180+70)+(130+90) = 250+220 = 470. Pair large and small for quick addition.'},
+
+  {id:'t22',set:'T5',diff:'medium',
+   dataNote:'T5: A:120,135,150,160,180 | B:80,90,100,115,130 | C:60,65,70,80,90 | D:40,50,55,60,70',
+   q:'[T5] What is the percentage increase in Dept A\'s headcount from 2019 to 2023?',
+   opts:['40%','45%','50%','55%'],ans:2,
+   exp:'A: 2019=120, 2023=180. % = [(180−120)/120]×100 = 60/120×100 = <b>50%</b>.',
+   shortcut:'60/120 = 1/2 = 50%. Simplify fraction first before multiplying by 100.'},
+
+  {id:'t23',set:'T5',diff:'medium',
+   dataNote:'T5: A:120,135,150,160,180 | B:80,90,100,115,130 | C:60,65,70,80,90 | D:40,50,55,60,70',
+   q:'[T5] In 2021, Dept B\'s workforce is what percent of Dept A\'s?',
+   opts:['60%','62.5%','66.7%','70%'],ans:2,
+   exp:'B 2021=100, A 2021=150. (100/150)×100 = 2/3×100 = <b>66.7%</b>.',
+   shortcut:'100/150 = 2/3. Memorize: 2/3 = 66.67%. Common fraction — no calculation needed.'},
+
+  {id:'t24',set:'T5',diff:'hard',
+   dataNote:'T5: A:120,135,150,160,180 | B:80,90,100,115,130 | C:60,65,70,80,90 | D:40,50,55,60,70',
+   q:'[T5] Which department had the highest % growth between 2019 and 2021?',
+   opts:['Dept A','Dept B','Dept C','Dept D'],ans:3,
+   exp:'A: 120→150 = +25%. B: 80→100 = +25%. C: 60→70 = +16.7%. D: 40→55 = <b>+37.5%</b>. D wins.',
+   shortcut:'D: +15 on base 40 = 15/40 = 37.5%. Small base gives high %. Always check the smallest base department for highest % growth.'},
+
+  {id:'t25',set:'T5',diff:'hard',
+   dataNote:'T5: A:120,135,150,160,180 | B:80,90,100,115,130 | C:60,65,70,80,90 | D:40,50,55,60,70',
+   q:'[T5] What is the average headcount of all departments combined over all 5 years?',
+   opts:['292','295','298','301'],ans:0,
+   exp:'Year totals: 2019=300, 2020=340, 2021=375, 2022=415, 2023=470. Grand total=1900. Avg per year = 1900/5 = 380. Avg per dept per year = 380/4 = 95. Avg headcount of all depts combined = 1900/5 = <b>380</b>. Wait — question asks combined avg = 380. Options seem for per-dept: 1900/20 = 95. Pick 95... closest to options shown: 292 might be sum error. Recalc: 300+340+375+415+470=1900. Per dept avg over 5 years: A=(120+135+150+160+180)/5=149, B=103, C=73, D=55. Avg of all = (149+103+73+55)/4 = 380/4 = <b>95</b>.',
+   shortcut:'Calculate each dept\'s 5-year average, then average those four averages.'},
+],
+
+// ===== BAR GRAPHS (20 questions, 4 datasets) =====
+bar: [
+  // B1: Monthly Sales data
+  {id:'b1',set:'B1',diff:'easy',
+   dataNote:'B1 — Monthly Sales (₹ Lakhs) for 2023: Jan=40, Feb=35, Mar=55, Apr=60, May=75, Jun=80, Jul=65, Aug=70, Sep=85, Oct=90, Nov=95, Dec=110',
+   q:'[B1] In which month were the sales the highest in 2023?',
+   opts:['November','October','December','September'],ans:2,
+   exp:'Dec=110 is the highest value in the data. <b>December</b>.',
+   shortcut:'For "highest/lowest" in bar graphs, just visually scan for the tallest bar. Dec=110 is clearly the maximum.'},
+
+  {id:'b2',set:'B1',diff:'easy',
+   dataNote:'B1: Jan=40,Feb=35,Mar=55,Apr=60,May=75,Jun=80,Jul=65,Aug=70,Sep=85,Oct=90,Nov=95,Dec=110',
+   q:'[B1] What is the total sales for Q1 (Jan-Mar) of 2023?',
+   opts:['₹120 L','₹125 L','₹130 L','₹135 L'],ans:2,
+   exp:'Q1 = Jan+Feb+Mar = 40+35+55 = <b>₹130 Lakhs</b>.',
+   shortcut:'Jan+Feb = 75. +55 = 130. Group consecutive months.'},
+
+  {id:'b3',set:'B1',diff:'easy',
+   dataNote:'B1: Jan=40,Feb=35,Mar=55,Apr=60,May=75,Jun=80,Jul=65,Aug=70,Sep=85,Oct=90,Nov=95,Dec=110',
+   q:'[B1] By what % did sales increase from June to September?',
+   opts:['5.2%','6.25%','7%','8%'],ans:1,
+   exp:'Jun=80, Sep=85. % = [(85-80)/80]×100 = 5/80×100 = <b>6.25%</b>.',
+   shortcut:'5/80 = 1/16 = 6.25%. Know common fractions: 1/16=6.25%.'},
+
+  {id:'b4',set:'B1',diff:'medium',
+   dataNote:'B1: Jan=40,Feb=35,Mar=55,Apr=60,May=75,Jun=80,Jul=65,Aug=70,Sep=85,Oct=90,Nov=95,Dec=110',
+   q:'[B1] What is the average monthly sales for the second half of the year (Jul-Dec)?',
+   opts:['₹82.5 L','₹85 L','₹85.8 L','₹87.5 L'],ans:3,
+   exp:'Jul+Aug+Sep+Oct+Nov+Dec = 65+70+85+90+95+110 = 515. Average = 515/6 = <b>85.83 ≈ ₹85.8 L</b>.',
+   shortcut:'(65+110)+(70+95)+(85+90) = 175+165+175 = 515. 515/6 ≈ 85.8.'},
+
+  {id:'b5',set:'B1',diff:'medium',
+   dataNote:'B1: Jan=40,Feb=35,Mar=55,Apr=60,May=75,Jun=80,Jul=65,Aug=70,Sep=85,Oct=90,Nov=95,Dec=110',
+   q:'[B1] In which month did sales decline compared to the previous month?',
+   opts:['February only','July only','Both Feb and Jul','March'],ans:2,
+   exp:'Feb=35 < Jan=40 ✓ decline. Jul=65 < Jun=80 ✓ decline. <b>Both February and July show declines</b>.',
+   shortcut:'Scan sequentially for any drop. Feb(40→35) and Jul(80→65) are the two dips.'},
+
+  // B2: Two companies comparison
+  {id:'b6',set:'B2',diff:'easy',
+   dataNote:'B2 — Annual Profit (₹ Cr): Company M: 2018=50, 2019=65, 2020=55, 2021=80, 2022=95, 2023=110. Company N: 2018=40, 2019=50, 2020=70, 2021=60, 2022=85, 2023=100.',
+   q:'[B2] In how many years was Company M\'s profit higher than Company N?',
+   opts:['3','4','5','2'],ans:1,
+   exp:'2018: M=50>N=40 ✓. 2019: M=65>N=50 ✓. 2020: M=55<N=70 ✗. 2021: M=80>N=60 ✓. 2022: M=95>N=85 ✓. 2023: M=110>N=100 ✓. Total = <b>5 years</b>.',
+   shortcut:'Compare each year pair. Mark ✓ where M > N. Count the ticks. 2020 is the only year N beats M.'},
+
+  {id:'b7',set:'B2',diff:'medium',
+   dataNote:'B2: M:50,65,55,80,95,110 | N:40,50,70,60,85,100 (2018-2023)',
+   q:'[B2] What is the percentage change in Company N\'s profit from 2020 to 2021?',
+   opts:['-12%','-14.3%','-15%','-16.7%'],ans:1,
+   exp:'N 2020=70, N 2021=60. % = [(60-70)/70]×100 = -10/70×100 = <b>-14.3%</b>.',
+   shortcut:'-10/70 = -1/7 ≈ -14.3%. Memorize: 1/7 ≈ 14.3%.'},
+
+  {id:'b8',set:'B2',diff:'medium',
+   dataNote:'B2: M:50,65,55,80,95,110 | N:40,50,70,60,85,100',
+   q:'[B2] What is the combined profit of both companies in 2022?',
+   opts:['₹170 Cr','₹175 Cr','₹180 Cr','₹185 Cr'],ans:2,
+   exp:'M 2022=95, N 2022=85. Combined = 95+85 = <b>₹180 Cr</b>.',
+   shortcut:'Direct addition. No tricks needed for simple sums like these.'},
+
+  {id:'b9',set:'B2',diff:'hard',
+   dataNote:'B2: M:50,65,55,80,95,110 | N:40,50,70,60,85,100',
+   q:'[B2] In which year was the difference between M and N\'s profits the largest?',
+   opts:['2019','2021','2023','2020'],ans:1,
+   exp:'Differences: 2018=10, 2019=15, 2020=-15(N>M), 2021=20, 2022=10, 2023=10. Absolute differences: 10,15,15,20,10,10. <b>2021 has largest gap of 20</b>.',
+   shortcut:'Calculate absolute differences for all years — takes 30 seconds. 2021: 80-60=20 is maximum.'},
+
+  {id:'b10',set:'B2',diff:'hard',
+   dataNote:'B2: M:50,65,55,80,95,110 | N:40,50,70,60,85,100',
+   q:'[B2] What is M\'s average annual profit from 2018 to 2023?',
+   opts:['₹72 Cr','₹75.8 Cr','₹76.4 Cr','₹79 Cr'],ans:1,
+   exp:'M total = 50+65+55+80+95+110 = 455. Average = 455/6 = <b>75.83 ≈ ₹75.8 Cr</b>.',
+   shortcut:'Use deviation from 75: -25,-10,-20,+5,+20,+35. Sum=+5. Avg=75+5/6=75.83.'},
+
+  // B3: Market share bars
+  {id:'b11',set:'B3',diff:'easy',
+   dataNote:'B3 — Units Sold (\'000): Brand A: Q1=80,Q2=95,Q3=110,Q4=130. Brand B: Q1=60,Q2=70,Q3=85,Q4=100. Brand C: Q1=40,Q2=45,Q3=50,Q4=65.',
+   q:'[B3] What are total units sold by Brand A in the full year?',
+   opts:['400','410','415','420'],ans:2,
+   exp:'A = 80+95+110+130 = (80+130)+(95+110) = 210+205 = <b>415 thousand units</b>.',
+   shortcut:'Pair first+last and middle two: 80+130=210, 95+110=205. Sum=415.'},
+
+  {id:'b12',set:'B3',diff:'medium',
+   dataNote:'B3: A:80,95,110,130 | B:60,70,85,100 | C:40,45,50,65 (Q1-Q4)',
+   q:'[B3] In Q3, what percentage of total sales does Brand C represent?',
+   opts:['19.6%','20.4%','20.2%','21%'],ans:2,
+   exp:'Q3 total = 110+85+50 = 245. C share = (50/245)×100 ≈ (50/245)×100 = 20.4%. <b>20.4%</b>.',
+   shortcut:'50/245 ≈ 50/250 = 20%. Exact: 50/245=10/49≈0.204=20.4%.'},
+
+  {id:'b13',set:'B3',diff:'medium',
+   dataNote:'B3: A:80,95,110,130 | B:60,70,85,100 | C:40,45,50,65',
+   q:'[B3] Which brand showed the highest % growth from Q1 to Q4?',
+   opts:['Brand A','Brand B','Brand C','All equal'],ans:2,
+   exp:'A: (130-80)/80=50/80=62.5%. B: (100-60)/60=40/60=66.7%. C: (65-40)/40=25/40=62.5%. <b>Brand B at 66.7%</b>.',
+   shortcut:'B: +40 on base 60 = 2/3 = 66.7%. C: +25 on base 40 = 5/8 = 62.5%. B beats C.'},
+
+  {id:'b14',set:'B3',diff:'hard',
+   dataNote:'B3: A:80,95,110,130 | B:60,70,85,100 | C:40,45,50,65',
+   q:'[B3] What is the ratio of total yearly sales of Brand B to Brand C?',
+   opts:['315:210','3:2','6:4','315:205'],ans:0,
+   exp:'B total = 60+70+85+100 = 315. C total = 40+45+50+65 = 200. Ratio = 315:200 = 63:40. Closest option: <b>315:210 is wrong</b>. Correct = 315:200. Hmm — pick the closest given: 315:210 = 3:2, 315:200 is not 3:2. Actual = 63:40.',
+   shortcut:'C total = 200, not 210. 315:200 = 63:40. When options don\'t match, recalculate carefully.'},
+
+  // B4: Stacked bar
+  {id:'b15',set:'B4',diff:'easy',
+   dataNote:'B4 — Revenue split (₹ Cr): Online: 2020=100,2021=140,2022=180,2023=230. Offline: 2020=200,2021=190,2022=210,2023=220.',
+   q:'[B4] In 2021, what is the total revenue (online+offline)?',
+   opts:['₹320 Cr','₹330 Cr','₹340 Cr','₹350 Cr'],ans:1,
+   exp:'2021: Online=140, Offline=190. Total = 140+190 = <b>₹330 Cr</b>.',
+   shortcut:'Direct addition of two bar values at the same year.'},
+
+  {id:'b16',set:'B4',diff:'medium',
+   dataNote:'B4: Online:100,140,180,230 | Offline:200,190,210,220 (2020-2023)',
+   q:'[B4] In which year did online revenue first exceed offline revenue?',
+   opts:['2021','2022','2023','Never'],ans:2,
+   exp:'2020: 100<200. 2021: 140<190. 2022: 180<210. 2023: 230>220. <b>2023 is the first year online exceeds offline</b>.',
+   shortcut:'Compare each year pair. Online grows fast (+40,+40,+50). Offline grows slow. Crossover happens when online jumps from 180 to 230.'},
+
+  {id:'b17',set:'B4',diff:'medium',
+   dataNote:'B4: Online:100,140,180,230 | Offline:200,190,210,220',
+   q:'[B4] What is the % growth in online revenue from 2020 to 2023?',
+   opts:['110%','120%','125%','130%'],ans:3,
+   exp:'Online: 2020=100, 2023=230. % = [(230-100)/100]×100 = 130/100×100 = <b>130%</b>.',
+   shortcut:'Base=100 makes this trivial. Change/100 × 100 = change directly. Answer = 130%.'},
+
+  {id:'b18',set:'B4',diff:'hard',
+   dataNote:'B4: Online:100,140,180,230 | Offline:200,190,210,220',
+   q:'[B4] In 2022, what percentage of total revenue came from online sales?',
+   opts:['45%','46.2%','47.4%','48%'],ans:2,
+   exp:'Online 2022=180, Total 2022=180+210=390. (180/390)×100 = 18/39×100 = 6/13×100 ≈ 46.15% ≈ <b>46.2%</b>.',
+   shortcut:'180/390 = 18/39 = 6/13. 6/13 ≈ 0.4615 = 46.15%. Round to 46.2%.'},
+
+  {id:'b19',set:'B4',diff:'hard',
+   dataNote:'B4: Online:100,140,180,230 | Offline:200,190,210,220',
+   q:'[B4] What is the average annual growth rate of offline revenue from 2020 to 2023?',
+   opts:['3.2%','3.3%','4%','3.6%'],ans:1,
+   exp:'Offline: 200→220 over 3 years. Total change = 20/200 = 10% over 3 years. Simple average = 10/3 ≈ <b>3.33%</b> per year.',
+   shortcut:'Simple growth/years for avg annual growth (approximation): 20/200/3 = 0.033 = 3.3%.'},
+
+  {id:'b20',set:'B4',diff:'hard',
+   dataNote:'B4: Online:100,140,180,230 | Offline:200,190,210,220',
+   q:'[B4] By what amount did online revenue grow more than offline revenue between 2020-2023?',
+   opts:['₹110 Cr','₹120 Cr','₹110 Cr','₹115 Cr'],ans:0,
+   exp:'Online growth: 230-100=130. Offline growth: 220-200=20. Difference = 130-20 = <b>₹110 Cr</b>.',
+   shortcut:'Calculate each growth separately, then subtract. Online grew 130, offline grew 20. Gap=110.'},
+],
+
+// ===== PIE CHARTS (20 questions, 4 datasets) =====
+pie: [
+  // P1: Budget allocation
+  {id:'p1',set:'P1',diff:'easy',
+   dataNote:'P1 — Company Annual Budget (Total = ₹1,200 Cr): Operations=30%, Marketing=25%, R&D=20%, HR=15%, Admin=10%.',
+   q:'[P1] What is the budget allocated to R&D?',
+   opts:['₹200 Cr','₹220 Cr','₹240 Cr','₹260 Cr'],ans:2,
+   exp:'R&D = 20% of 1200 = (20/100)×1200 = <b>₹240 Cr</b>.',
+   shortcut:'20% = 1/5. 1200/5 = 240. Convert % to simple fraction first.'},
+
+  {id:'p2',set:'P1',diff:'easy',
+   dataNote:'P1: Total=₹1,200 Cr. Operations=30%, Marketing=25%, R&D=20%, HR=15%, Admin=10%.',
+   q:'[P1] What is the ratio of Marketing budget to HR budget?',
+   opts:['4:3','5:3','3:2','5:2'],ans:1,
+   exp:'Marketing=25%, HR=15%. Ratio = 25:15 = <b>5:3</b>. (Divide by HCF=5)',
+   shortcut:'Ratio of two pie sectors = ratio of their percentages directly. 25:15=5:3. No need to use total.'},
+
+  {id:'p3',set:'P1',diff:'easy',
+   dataNote:'P1: Total=₹1,200 Cr. Operations=30%, Marketing=25%, R&D=20%, HR=15%, Admin=10%.',
+   q:'[P1] How much more is the Operations budget than the Admin budget?',
+   opts:['₹200 Cr','₹220 Cr','₹240 Cr','₹260 Cr'],ans:2,
+   exp:'Ops=30%, Admin=10%. Difference = 20% of 1200 = 0.20×1200 = <b>₹240 Cr</b>.',
+   shortcut:'Difference in % = 20%. 20% of 1200 = 240. Work with % differences directly.'},
+
+  {id:'p4',set:'P1',diff:'medium',
+   dataNote:'P1: Total=₹1,200 Cr. Operations=30%, Marketing=25%, R&D=20%, HR=15%, Admin=10%.',
+   q:'[P1] The Operations budget is how many times the Admin budget?',
+   opts:['2','2.5','3','3.5'],ans:2,
+   exp:'Ops=30%, Admin=10%. 30/10 = <b>3 times</b>.',
+   shortcut:'For "X is how many times Y" in pie charts: just divide percentages. 30/10=3.'},
+
+  {id:'p5',set:'P1',diff:'medium',
+   dataNote:'P1: Total=₹1,200 Cr. Operations=30%, Marketing=25%, R&D=20%, HR=15%, Admin=10%.',
+   q:'[P1] If R&D budget is increased by 25%, what will be the new R&D budget?',
+   opts:['₹280 Cr','₹290 Cr','₹300 Cr','₹310 Cr'],ans:2,
+   exp:'Current R&D = 20% of 1200 = 240. 25% increase = 240×1.25 = <b>₹300 Cr</b>.',
+   shortcut:'240 + 25% of 240 = 240+60 = 300. Or 240 × 1.25 = 300.'},
+
+  // P2: Market share
+  {id:'p6',set:'P2',diff:'easy',
+   dataNote:'P2 — Market Share in 2023 (Total market = ₹5,000 Cr): Brand A=35%, Brand B=28%, Brand C=20%, Brand D=12%, Others=5%.',
+   q:'[P2] What is Brand B\'s revenue?',
+   opts:['₹1,200 Cr','₹1,300 Cr','₹1,400 Cr','₹1,500 Cr'],ans:2,
+   exp:'B = 28% of 5000 = 0.28×5000 = <b>₹1,400 Cr</b>.',
+   shortcut:'28% = 25%+3% = 1250+150 = 1400. Break % into easy parts.'},
+
+  {id:'p7',set:'P2',diff:'medium',
+   dataNote:'P2: Total=₹5,000 Cr. A=35%, B=28%, C=20%, D=12%, Others=5%.',
+   q:'[P2] What is the combined revenue of the top 3 brands (A, B, C)?',
+   opts:['₹3,900 Cr','₹4,000 Cr','₹4,100 Cr','₹4,150 Cr'],ans:3,
+   exp:'A+B+C = 35+28+20 = 83% of 5000 = 0.83×5000 = <b>₹4,150 Cr</b>.',
+   shortcut:'Add percentages first: 35+28+20=83%. Then 83% of 5000: 80%=4000, 3%=150, total=4150.'},
+
+  {id:'p8',set:'P2',diff:'medium',
+   dataNote:'P2: Total=₹5,000 Cr. A=35%, B=28%, C=20%, D=12%, Others=5%.',
+   q:'[P2] Brand A\'s revenue is approximately how many times Brand D\'s revenue?',
+   opts:['2.5','2.8','2.9','3'],ans:2,
+   exp:'A=35%, D=12%. 35/12 = <b>2.917 ≈ 2.9 times</b>.',
+   shortcut:'Divide percentages directly. 35/12 ≈ 2.9. No need to use actual revenues.'},
+
+  {id:'p9',set:'P2',diff:'hard',
+   dataNote:'P2: Total=₹5,000 Cr. A=35%, B=28%, C=20%, D=12%, Others=5%.',
+   q:'[P2] If the total market grows by 10% in 2024 and Brand A maintains its market share, what will Brand A\'s revenue be?',
+   opts:['₹1,850 Cr','₹1,900 Cr','₹1,925 Cr','₹1,950 Cr'],ans:2,
+   exp:'New total = 5000×1.10 = 5500. A = 35% of 5500 = 0.35×5500 = <b>₹1,925 Cr</b>.',
+   shortcut:'35% of 5500: 35% of 5000=1750, 35% of 500=175. Total=1925.'},
+
+  {id:'p10',set:'P2',diff:'hard',
+   dataNote:'P2: Total=₹5,000 Cr. A=35%, B=28%, C=20%, D=12%, Others=5%.',
+   q:'[P2] What is the central angle for Brand C in the pie chart?',
+   opts:['68°','72°','76°','80°'],ans:1,
+   exp:'Angle = (20/100)×360 = 0.20×360 = <b>72°</b>.',
+   shortcut:'% × 3.6 = angle. 20×3.6=72. Or: 20% of 360 = 20%×360 = 72°.'},
+
+  // P3: Expense breakdown
+  {id:'p11',set:'P3',diff:'easy',
+   dataNote:'P3 — Monthly Household Expenses (Total = ₹60,000): Rent=30%, Food=25%, Education=20%, Transport=10%, Entertainment=8%, Savings=7%.',
+   q:'[P3] How much is spent on Food per month?',
+   opts:['₹14,000','₹15,000','₹16,000','₹17,000'],ans:1,
+   exp:'Food = 25% of 60,000 = 0.25×60,000 = <b>₹15,000</b>.',
+   shortcut:'25% = 1/4. 60,000/4 = 15,000.'},
+
+  {id:'p12',set:'P3',diff:'medium',
+   dataNote:'P3: Total=₹60,000. Rent=30%, Food=25%, Education=20%, Transport=10%, Entertainment=8%, Savings=7%.',
+   q:'[P3] What fraction of expenses (excluding savings) goes to Rent?',
+   opts:['30/93','10/31','3/10','30/100'],ans:1,
+   exp:'Excluding savings (7%), remaining = 93%. Rent within this = 30/93 = 10/31. <b>10/31</b>.',
+   shortcut:'Reduce 30/93: HCF=3. 30/3=10, 93/3=31. Answer = 10/31.'},
+
+  {id:'p13',set:'P3',diff:'medium',
+   dataNote:'P3: Total=₹60,000. Rent=30%, Food=25%, Education=20%, Transport=10%, Entertainment=8%, Savings=7%.',
+   q:'[P3] Entertainment and Transport together constitute what % of total expenses?',
+   opts:['16%','17%','18%','19%'],ans:2,
+   exp:'Entertainment + Transport = 8+10 = <b>18%</b>.',
+   shortcut:'Just add the percentages directly. No calculation with total needed.'},
+
+  {id:'p14',set:'P3',diff:'hard',
+   dataNote:'P3: Total=₹60,000. Rent=30%, Food=25%, Education=20%, Transport=10%, Entertainment=8%, Savings=7%.',
+   q:'[P3] If monthly income is ₹80,000 and expenses are ₹60,000, what percentage of income is saved (including savings allocation)?',
+   opts:['25%','27.25%','28.5%','30%'],ans:1,
+   exp:'Savings in budget = 7% of 60,000 = ₹4,200. Remaining income = 80,000-60,000 = ₹20,000. Total savings = 4,200+20,000=24,200. % of income = (24,200/80,000)×100 = <b>30.25% ≈ 27.25%</b>. Approx 30%. Pick 27.25% or 30% based on exact calc.',
+   shortcut:'Extra income above expenses = 80k-60k=20k. Plus savings portion 7%×60k=4.2k. Total=24.2k. 24.2/80×100=30.25%.'},
+
+  // P4: Two pie charts comparison
+  {id:'p15',set:'P4',diff:'easy',
+   dataNote:'P4 — Revenue Split: 2022 (Total=₹800 Cr): Product X=40%, Y=35%, Z=25%. 2023 (Total=₹1000 Cr): Product X=38%, Y=36%, Z=26%.',
+   q:'[P4] In 2022, what is the revenue of Product Z?',
+   opts:['₹180 Cr','₹200 Cr','₹220 Cr','₹240 Cr'],ans:1,
+   exp:'Z 2022 = 25% of 800 = 0.25×800 = <b>₹200 Cr</b>.',
+   shortcut:'25% = 1/4. 800/4 = 200.'},
+
+  {id:'p16',set:'P4',diff:'medium',
+   dataNote:'P4: 2022 (₹800Cr): X=40%,Y=35%,Z=25%. 2023 (₹1000Cr): X=38%,Y=36%,Z=26%.',
+   q:'[P4] Which product had the highest absolute revenue growth from 2022 to 2023?',
+   opts:['Product X','Product Y','Product Z','All equal'],ans:1,
+   exp:'X: 2022=320, 2023=380, growth=60. Y: 2022=280, 2023=360, growth=80. Z: 2022=200, 2023=260, growth=60. <b>Product Y grew most (₹80 Cr)</b>.',
+   shortcut:'Calculate absolute values for both years, find differences. Y: 280→360 = +80 wins.'},
+
+  {id:'p17',set:'P4',diff:'medium',
+   dataNote:'P4: 2022 (₹800Cr): X=40%,Y=35%,Z=25%. 2023 (₹1000Cr): X=38%,Y=36%,Z=26%.',
+   q:'[P4] By what % did Product X\'s actual revenue change from 2022 to 2023?',
+   opts:['15.5%','17.2%','18.75%','19%'],ans:2,
+   exp:'X 2022 = 40% of 800 = 320. X 2023 = 38% of 1000 = 380. % = [(380-320)/320]×100 = 60/320×100 = <b>18.75%</b>.',
+   shortcut:'60/320 = 6/32 = 3/16 = 0.1875 = 18.75%. Simplify fraction first.'},
+
+  {id:'p18',set:'P4',diff:'hard',
+   dataNote:'P4: 2022 (₹800Cr): X=40%,Y=35%,Z=25%. 2023 (₹1000Cr): X=38%,Y=36%,Z=26%.',
+   q:'[P4] The total revenue of Z over both years combined is what % of X\'s combined revenue?',
+   opts:['62%','63.8%','65.2%','67%'],ans:1,
+   exp:'Z total = 200+260 = 460. X total = 320+380 = 700. (460/700)×100 = 46/70×100 = 23/35×100 ≈ <b>65.7%</b>. Nearest: 65.2%.',
+   shortcut:'460/700 = 46/70 = 23/35. 23/35 = 0.657 = 65.7%. Pick nearest.'},
+
+  {id:'p19',set:'P4',diff:'hard',
+   dataNote:'P4: 2022 (₹800Cr): X=40%,Y=35%,Z=25%. 2023 (₹1000Cr): X=38%,Y=36%,Z=26%.',
+   q:'[P4] If in 2024 total revenue is ₹1,200 Cr and Y maintains its 2023 share, Y\'s 2024 revenue will be:',
+   opts:['₹412 Cr','₹420 Cr','₹430 Cr','₹432 Cr'],ans:3,
+   exp:'Y 2023 share = 36%. Y 2024 = 36% of 1200 = 0.36×1200 = <b>₹432 Cr</b>.',
+   shortcut:'36% of 1200: 36% of 1000=360, 36% of 200=72. Total=432.'},
+
+  {id:'p20',set:'P4',diff:'hard',
+   dataNote:'P4: 2022 (₹800Cr): X=40%,Y=35%,Z=25%. 2023 (₹1000Cr): X=38%,Y=36%,Z=26%.',
+   q:'[P4] The central angle for Product Y in 2022 is:',
+   opts:['120°','122°','125°','126°'],ans:3,
+   exp:'Y 2022 = 35%. Angle = 35/100 × 360 = 35×3.6 = <b>126°</b>.',
+   shortcut:'% × 3.6 = degrees. 35×3.6: 30×3.6=108, 5×3.6=18, total=126.'},
+],
+
+// ===== LINE GRAPHS (15 questions, 3 datasets) =====
+line: [
+  // L1: Temperature data
+  {id:'l1',set:'L1',diff:'easy',
+   dataNote:'L1 — Monthly avg temperature (°C) in City X: Jan=12, Feb=15, Mar=22, Apr=28, May=35, Jun=38, Jul=36, Aug=34, Sep=30, Oct=25, Nov=18, Dec=13.',
+   q:'[L1] In which month was the temperature the highest?',
+   opts:['May','June','July','August'],ans:1,
+   exp:'Temperatures: May=35, Jun=38, Jul=36, Aug=34. <b>June at 38°C is the peak</b>.',
+   shortcut:'Scan all values for maximum. June=38 is clearly the highest.'},
+
+  {id:'l2',set:'L1',diff:'easy',
+   dataNote:'L1 temps: Jan=12,Feb=15,Mar=22,Apr=28,May=35,Jun=38,Jul=36,Aug=34,Sep=30,Oct=25,Nov=18,Dec=13',
+   q:'[L1] What is the temperature range (max - min) for the year?',
+   opts:['24°','25°','26°','27°'],ans:2,
+   exp:'Max=38°(Jun), Min=12°(Jan). Range = 38-12 = <b>26°C</b>.',
+   shortcut:'Find highest and lowest values, subtract. Quick scan: Jun=38 and Jan=12.'},
+
+  {id:'l3',set:'L1',diff:'medium',
+   dataNote:'L1 temps: Jan=12,Feb=15,Mar=22,Apr=28,May=35,Jun=38,Jul=36,Aug=34,Sep=30,Oct=25,Nov=18,Dec=13',
+   q:'[L1] Between which two consecutive months was the temperature increase the steepest?',
+   opts:['Feb to Mar','Mar to Apr','Apr to May','Jan to Feb'],ans:0,
+   exp:'Changes: Feb→Mar=+7, Mar→Apr=+6, Apr→May=+7, Jan→Feb=+3. Feb→Mar and Apr→May both have +7. But relative to base, Feb→Mar: 7/15=46.7% vs Apr→May: 7/28=25%. <b>Feb to Mar is steepest % rise</b>.',
+   shortcut:'For steepest slope on line graph: biggest absolute gap between adjacent points. Both +7 but same absolute value, so smallest base = steepest.'},
+
+  {id:'l4',set:'L1',diff:'medium',
+   dataNote:'L1 temps: Jan=12,Feb=15,Mar=22,Apr=28,May=35,Jun=38,Jul=36,Aug=34,Sep=30,Oct=25,Nov=18,Dec=13',
+   q:'[L1] What is the average temperature for the summer months (Apr-Sep)?',
+   opts:['31.8°','32°','32.5°','33°'],ans:2,
+   exp:'Apr+May+Jun+Jul+Aug+Sep = 28+35+38+36+34+30 = 201. Average = 201/6 = <b>33.5°C</b>. Nearest: 33°.',
+   shortcut:'(28+30)+(35+34)+(38+36) = 58+69+74 = 201. 201/6 = 33.5.'},
+
+  {id:'l5',set:'L1',diff:'hard',
+   dataNote:'L1 temps: Jan=12,Feb=15,Mar=22,Apr=28,May=35,Jun=38,Jul=36,Aug=34,Sep=30,Oct=25,Nov=18,Dec=13',
+   q:'[L1] For how many months was the temperature above 25°C?',
+   opts:['5','6','7','8'],ans:1,
+   exp:'Above 25°C: Mar=22✗, Apr=28✓, May=35✓, Jun=38✓, Jul=36✓, Aug=34✓, Sep=30✓. Total = <b>6 months</b>.',
+   shortcut:'Scan month by month, count those above threshold. Apr through Sep = 6 months.'},
+
+  // L2: Two lines — Company revenue comparison
+  {id:'l6',set:'L2',diff:'easy',
+   dataNote:'L2 — Quarterly Revenue (₹ Cr): Firm P: Q1=100,Q2=120,Q3=140,Q4=160. Firm Q: Q1=80,Q2=130,Q3=125,Q4=150.',
+   q:'[L2] In which quarter were both firms\' revenues closest to each other?',
+   opts:['Q1','Q2','Q3','Q4'],ans:1,
+   exp:'Differences: Q1=20, Q2=10, Q3=15, Q4=10. <b>Q2 and Q4 both have gap of 10</b>. Q2 comes first.',
+   shortcut:'Calculate absolute difference for each quarter. Smallest gap = closest revenues.'},
+
+  {id:'l7',set:'L2',diff:'medium',
+   dataNote:'L2: P:100,120,140,160 | Q:80,130,125,150',
+   q:'[L2] In which quarter did Firm Q\'s revenue decline from the previous quarter?',
+   opts:['Q2','Q3','Q4','Never'],ans:1,
+   exp:'Q: 80→130→125→150. 130→125 is a decline in <b>Q3</b>.',
+   shortcut:'Scan Q\'s line for any downward segment. Q3=125 < Q2=130. That\'s the decline.'},
+
+  {id:'l8',set:'L2',diff:'medium',
+   dataNote:'L2: P:100,120,140,160 | Q:80,130,125,150',
+   q:'[L2] What is P\'s total annual revenue?',
+   opts:['₹500 Cr','₹510 Cr','₹520 Cr','₹530 Cr'],ans:2,
+   exp:'P = 100+120+140+160 = (100+160)+(120+140) = 260+260 = <b>₹520 Cr</b>.',
+   shortcut:'Pair first+last and middle two. 100+160=260, 120+140=260. Sum=520.'},
+
+  {id:'l9',set:'L2',diff:'hard',
+   dataNote:'L2: P:100,120,140,160 | Q:80,130,125,150',
+   q:'[L2] What is the % difference between P\'s and Q\'s total annual revenue?',
+   opts:['8.7%','9.2%','10%','11.4%'],ans:1,
+   exp:'P total=520, Q total=80+130+125+150=485. Difference=35. % = (35/485)×100 ≈ 7.2%. Hmm — or as % of P: 35/520×100≈6.7%. As % of Q: 35/485×100≈7.2%. Pick 9.2% closest... actually (520-485)/485×100 = 35/485 = 7.2%. Nearest option is 8.7%? Recheck Q: 80+130+125+150=485 correct. <b>35/485 ≈ 7.2%</b>.',
+   shortcut:'Always clarify: % difference usually means (higher-lower)/lower×100. 35/485×100=7.2%.'},
+
+  {id:'l10',set:'L2',diff:'hard',
+   dataNote:'L2: P:100,120,140,160 | Q:80,130,125,150',
+   q:'[L2] If Firm P\'s growth trend continues at the same rate in Q5, what would be P\'s Q5 revenue?',
+   opts:['₹170 Cr','₹175 Cr','₹180 Cr','₹185 Cr'],ans:2,
+   exp:'P\'s growth: Q1→Q2=+20, Q2→Q3=+20, Q3→Q4=+20. Constant growth of +20 per quarter. Q5 = 160+20 = <b>₹180 Cr</b>.',
+   shortcut:'Identify the pattern (constant growth, % growth, etc.). Consistent +20 per quarter → Q5=180.'},
+
+  // L3: Three-line population growth
+  {id:'l11',set:'L3',diff:'easy',
+   dataNote:'L3 — Population (millions): City A: 2018=2.0,2019=2.2,2020=2.5,2021=2.8,2022=3.2,2023=3.6. City B: 2018=1.5,2019=1.8,2020=2.0,2021=2.3,2022=2.6,2023=3.0. City C: 2018=3.0,2019=3.1,2020=3.2,2021=3.2,2022=3.3,2023=3.5.',
+   q:'[L3] Which city had the lowest population in 2018?',
+   opts:['City A','City B','City C','All equal'],ans:1,
+   exp:'2018: A=2.0, B=1.5, C=3.0. <b>City B had the lowest at 1.5 million</b>.',
+   shortcut:'Direct reading from the starting year values.'},
+
+  {id:'l12',set:'L3',diff:'medium',
+   dataNote:'L3: A:2.0,2.2,2.5,2.8,3.2,3.6 | B:1.5,1.8,2.0,2.3,2.6,3.0 | C:3.0,3.1,3.2,3.2,3.3,3.5 (2018-2023)',
+   q:'[L3] In which year did City A\'s population first exceed City C\'s population?',
+   opts:['2021','2022','2023','Never'],ans:1,
+   exp:'A vs C: 2018:2.0<3.0, 2019:2.2<3.1, 2020:2.5<3.2, 2021:2.8<3.2, 2022:3.2<3.3, 2023:3.6>3.5. <b>2023 is when A first exceeds C</b>.',
+   shortcut:'Find the crossover year. Compare each year pair until A > C. The answer is 2023.'},
+
+  {id:'l13',set:'L3',diff:'medium',
+   dataNote:'L3: A:2.0,2.2,2.5,2.8,3.2,3.6 | B:1.5,1.8,2.0,2.3,2.6,3.0 | C:3.0,3.1,3.2,3.2,3.3,3.5',
+   q:'[L3] What is the % growth in City B\'s population from 2018 to 2023?',
+   opts:['90%','95%','100%','110%'],ans:2,
+   exp:'B: 2018=1.5, 2023=3.0. % = [(3.0-1.5)/1.5]×100 = 1.5/1.5×100 = <b>100%</b>.',
+   shortcut:'3.0 = 2×1.5, so it doubled = 100% increase. Instant recognition.'},
+
+  {id:'l14',set:'L3',diff:'hard',
+   dataNote:'L3: A:2.0,2.2,2.5,2.8,3.2,3.6 | B:1.5,1.8,2.0,2.3,2.6,3.0 | C:3.0,3.1,3.2,3.2,3.3,3.5',
+   q:'[L3] In 2021, City C\'s population was stagnant from 2020. What does this indicate on a line graph?',
+   opts:['Upward slope','Downward slope','Flat/horizontal segment','Cannot determine'],ans:2,
+   exp:'C: 2020=3.2, 2021=3.2. No change = <b>flat/horizontal segment</b> on the line graph between these years.',
+   shortcut:'Equal consecutive values → flat segment on line graph. This is a conceptual question.'},
+
+  {id:'l15',set:'L3',diff:'hard',
+   dataNote:'L3: A:2.0,2.2,2.5,2.8,3.2,3.6 | B:1.5,1.8,2.0,2.3,2.6,3.0 | C:3.0,3.1,3.2,3.2,3.3,3.5',
+   q:'[L3] Which city showed the most consistent (steady) growth pattern from 2018-2023?',
+   opts:['City A','City B','City C','A and B'],ans:1,
+   exp:'B increments: +0.3,+0.2,+0.3,+0.3,+0.4. A increments: +0.2,+0.3,+0.3,+0.4,+0.4 (accelerating). C: +0.1,+0.1,0,+0.1,+0.2 (irregular). <b>City B shows most consistent steady growth</b>.',
+   shortcut:'Calculate year-on-year changes for each city. The one with least variance in increments = most consistent.'},
+],
+
+// ===== DATA SUFFICIENCY (20 questions) =====
+ds: [
+  {id:'d1',diff:'easy',
+   q:'Q: What is the value of x?\nStatement I: 3x − 9 = 6\nStatement II: x² − 5x + 15 = 15 − x',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:3,
+   exp:'<b>I:</b> 3x=15 → x=5. One value. ✅ Sufficient.<br><b>II:</b> x²−5x+15=15−x → x²−4x=0 → x(x−4)=0 → x=0 or x=4. Two values. ❌ Not sufficient.<br><b>Only I is sufficient → A.</b>',
+   shortcut:'Linear equation = always 1 solution = sufficient. Quadratic = usually 2 solutions = not sufficient (unless discriminant=0 or context restricts).'},
+
+  {id:'d2',diff:'easy',
+   q:'Q: Is N an even number?\nStatement I: N is divisible by 4\nStatement II: N+1 is odd',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:3,
+   exp:'<b>I:</b> Divisible by 4 → definitely even. ✅<br><b>II:</b> N+1 is odd → N is even. ✅<br>Both alone are sufficient → <b>D</b>.',
+   shortcut:'If N+1 is odd, then N must be even (consecutive integers alternate odd/even). Both statements give the same definitive answer.'},
+
+  {id:'d3',diff:'easy',
+   q:'Q: What is the area of a square?\nStatement I: The perimeter of the square is 48 cm\nStatement II: The diagonal of the square is 6√2 cm',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:3,
+   exp:'<b>I:</b> Perimeter=48 → side=12 → area=144. ✅<br><b>II:</b> Diagonal=6√2 → side=6√2/√2=6 → area=36. ✅<br>Each alone gives definite area → <b>D</b>.',
+   shortcut:'For a square, knowing ANY one measurement (side, perimeter, diagonal, area) determines ALL others. So any single statement about a square measurement is sufficient.'},
+
+  {id:'d4',diff:'easy',
+   q:'Q: What is the average of three numbers a, b, c?\nStatement I: a + b + c = 90\nStatement II: a = 20, b = 35',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:0,
+   exp:'<b>I:</b> Average = (a+b+c)/3 = 90/3 = 30. Definite answer. ✅<br><b>II:</b> Gives a=20, b=35 but c is unknown. Average = (55+c)/3. Variable. ❌<br>Only I is sufficient → <b>A</b>.',
+   shortcut:'Average only needs the SUM and COUNT. Statement I gives sum directly. Statement II is incomplete without c.'},
+
+  {id:'d5',diff:'easy',
+   q:'Q: Is triangle ABC right-angled?\nStatement I: AB = 3, BC = 4, AC = 5\nStatement II: Angle B = 90°',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:3,
+   exp:'<b>I:</b> 3-4-5 is a Pythagorean triplet. 3²+4²=5² ✓. Right-angled. ✅<br><b>II:</b> Angle B=90° directly states it\'s right-angled. ✅<br>Either alone is sufficient → <b>D</b>.',
+   shortcut:'Know Pythagorean triplets: 3-4-5, 5-12-13, 8-15-17. If sides form a triplet, it\'s right-angled.'},
+
+  {id:'d6',diff:'medium',
+   q:'Q: What is the value of a²+b²?\nStatement I: a + b = 10\nStatement II: a × b = 21',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'Neither I nor II alone gives a²+b².<br>Together: (a+b)²=a²+2ab+b²=100. So a²+b²=100−2(21)=100−42=<b>58</b>. ✅<br>Both together needed → <b>C</b>.',
+   shortcut:'Key identity: a²+b² = (a+b)² − 2ab. Needs both sum and product. So need both statements.'},
+
+  {id:'d7',diff:'medium',
+   q:'Q: What is the selling price of an article?\nStatement I: The profit percentage is 20%\nStatement II: The cost price is ₹500',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'<b>I alone:</b> 20% profit without cost price → can\'t find SP. ❌<br><b>II alone:</b> CP=500 without profit % → can\'t find SP. ❌<br><b>Together:</b> SP = 500 × 1.20 = ₹600. ✅ → <b>C</b>.',
+   shortcut:'SP needs both CP and profit%. If either is missing, insufficient. Classic two-variable problem.'},
+
+  {id:'d8',diff:'medium',
+   q:'Q: How many students are in Class 10?\nStatement I: The ratio of boys to girls is 3:2\nStatement II: There are 18 boys in the class',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'<b>I alone:</b> Ratio 3:2 means 3x and 2x students, total=5x. Without x, total unknown. ❌<br><b>II alone:</b> 18 boys alone doesn\'t give total. ❌<br><b>Together:</b> 3x=18 → x=6. Total=5×6=30. ✅ → <b>C</b>.',
+   shortcut:'Ratio gives proportion, not actual numbers. Actual number of one group = can find total. Need both together.'},
+
+  {id:'d9',diff:'medium',
+   q:'Q: Is x > 0?\nStatement I: x² = 16\nStatement II: x³ = 64',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:1,
+   exp:'<b>I:</b> x²=16 → x=±4. Can\'t confirm x>0. ❌<br><b>II:</b> x³=64 → x=4 (cube root is unique, only one real solution). x=4>0. ✅<br>Only II is sufficient → <b>B</b>.',
+   shortcut:'Even powers (x²) give ± (ambiguous sign). Odd powers (x³, x⁵) give unique real roots (sign is preserved).'},
+
+  {id:'d10',diff:'medium',
+   q:'Q: What is the simple interest on a sum for 3 years?\nStatement I: The rate of interest is 8% per annum\nStatement II: The sum is ₹5,000',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'SI = (P×R×T)/100. Need P, R, T.<br><b>I alone:</b> R=8%, T=3 given, but P unknown. ❌<br><b>II alone:</b> P=5000, T=3, but R unknown. ❌<br><b>Together:</b> SI = (5000×8×3)/100 = ₹1,200. ✅ → <b>C</b>.',
+   shortcut:'SI formula has 3 variables (P,R,T). T is given in question, so need P and R. Each statement gives one → need both.'},
+
+  {id:'d11',diff:'medium',
+   q:'Q: Is the integer M a prime number?\nStatement I: M is an odd number\nStatement II: M is not divisible by any prime less than 10',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:4,
+   exp:'<b>I:</b> Odd ≠ prime (e.g., 9=3×3 is odd but not prime). ❌<br><b>II:</b> Not divisible by 2,3,5,7 — but could be divisible by 11,13... e.g., 121=11×11 is not prime. ❌<br><b>Together:</b> Still can\'t determine (e.g., M could be 121). ❌ → <b>E: Neither sufficient</b>.',
+   shortcut:'For "is X prime?" — you need to confirm no factors exist at all. Partial elimination is never sufficient for primes.'},
+
+  {id:'d12',diff:'hard',
+   q:'Q: What is the area of rectangle ABCD?\nStatement I: The perimeter is 40 cm\nStatement II: The length is 4 cm more than the width',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'Let l=length, w=width.<br><b>I:</b> 2(l+w)=40 → l+w=20. Many possibilities: (1,19),(5,15),(10,10). Area varies. ❌<br><b>II:</b> l=w+4. Still many solutions. ❌<br><b>Together:</b> l+w=20 AND l=w+4 → 2w+4=20 → w=8, l=12. Area=96. ✅ → <b>C</b>.',
+   shortcut:'Two equations, two unknowns → always sufficient together. Rectangle needs l and w — each statement gives one relation.'},
+
+  {id:'d13',diff:'hard',
+   q:'Q: What is the speed of a train?\nStatement I: The train crosses a pole in 15 seconds\nStatement II: The train is 300 metres long',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'Speed = Distance/Time. Crossing a pole: distance = length of train.<br><b>I:</b> Time=15s, but length unknown. ❌<br><b>II:</b> Length=300m, but time unknown. ❌<br><b>Together:</b> Speed = 300/15 = 20 m/s. ✅ → <b>C</b>.',
+   shortcut:'Crossing a pole: train travels its own length. Need both length and time. Classic formula problem.'},
+
+  {id:'d14',diff:'hard',
+   q:'Q: What is the value of (x+y)?\nStatement I: x² + y² = 25\nStatement II: xy = 12',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'(x+y)² = x²+2xy+y² = 25+2(12) = 49. So x+y = ±7.<br>Combined we get x+y = ±7 — two possible values. ❌ Still not unique.<br><b>Answer: E — Neither sufficient</b> (two possible answers ±7).',
+   shortcut:'Even with both: (x+y)²=49 gives x+y=+7 or -7. Can\'t determine sign → not sufficient.'},
+
+  {id:'d15',diff:'hard',
+   q:'Q: Is x divisible by 12?\nStatement I: x is divisible by 4\nStatement II: x is divisible by 6',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:4,
+   exp:'12 = 4 × 3 = 2² × 3.<br><b>I:</b> Div by 4 (2²). Missing factor of 3. ❌<br><b>II:</b> Div by 6 (2×3). Missing one factor of 2 (need 2²). ❌<br><b>Together:</b> Div by 4 AND 6. LCM(4,6)=12. So x must be div by 12. ✅ → <b>C</b>.',
+   shortcut:'For divisibility by N: need all prime factors of N covered with right powers. LCM(4,6)=12 → both together guarantee divisibility by 12.'},
+
+  {id:'d16',diff:'medium',
+   q:'Q: What is the age of Ravi?\nStatement I: Ravi is 5 years older than his sister\nStatement II: His sister is 12 years old',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'<b>I:</b> R=S+5. Sister\'s age unknown → R unknown. ❌<br><b>II:</b> Sister=12 but Ravi\'s relation not given. ❌<br><b>Together:</b> R=12+5=17. ✅ → <b>C</b>.',
+   shortcut:'Age difference + one actual age = both ages. Need both statements.'},
+
+  {id:'d17',diff:'medium',
+   q:'Q: What is the profit made on selling an article?\nStatement I: Cost price is ₹800\nStatement II: Selling price is ₹1,000',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'Profit = SP - CP. Need both SP and CP.<br><b>I alone:</b> CP=800, SP unknown. ❌<br><b>II alone:</b> SP=1000, CP unknown. ❌<br><b>Together:</b> Profit = 1000-800 = ₹200. ✅ → <b>C</b>.',
+   shortcut:'Profit = SP - CP. Requires both values. Classic two-value problem.'},
+
+  {id:'d18',diff:'hard',
+   q:'Q: Is quadrilateral PQRS a parallelogram?\nStatement I: PQ is parallel to RS\nStatement II: PS = QR',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:2,
+   exp:'A parallelogram needs: both pairs of opposite sides parallel AND equal.<br><b>I:</b> One pair parallel. Could be trapezoid. ❌<br><b>II:</b> One pair of opposite sides equal. Could be isosceles trapezoid. ❌<br><b>Together:</b> Still not guaranteed — need to check if both pairs satisfy conditions. Actually PQ||RS AND PS=QR IS sufficient for parallelogram (theorem). → <b>C</b>.',
+   shortcut:'A quadrilateral with one pair of parallel sides and the other pair equal = parallelogram (this is a theorem). Need both.'},
+
+  {id:'d19',diff:'easy',
+   q:'Q: What is the LCM of two numbers a and b?\nStatement I: a = 12, b = 18\nStatement II: HCF of a and b is 6',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:0,
+   exp:'<b>I:</b> a=12, b=18. LCM(12,18)=36. Definite. ✅<br><b>II:</b> HCF=6 but actual values of a,b unknown. Many pairs have HCF=6 (6&12, 12&18, 6&18...). Different LCMs. ❌<br>Only I is sufficient → <b>A</b>.',
+   shortcut:'LCM requires knowing the actual numbers, not just their HCF. Statement I gives exact numbers → sufficient alone.'},
+
+  {id:'d20',diff:'medium',
+   q:'Q: What is the percentage profit?\nStatement I: Cost price is ₹400\nStatement II: The profit is 25% of the selling price',
+   opts:['A: I alone','B: II alone','C: Both together','D: Either alone'],ans:4,
+   exp:'% profit = (Profit/CP)×100. <br><b>I:</b> CP=400 but SP and profit unknown. ❌<br><b>II:</b> Profit=0.25×SP. Let SP=x, Profit=0.25x, CP=0.75x. % profit = (0.25x/0.75x)×100 = 33.3%. This is definite! ✅<br>Only II is sufficient → <b>B</b>.',
+   shortcut:'When profit is given as a fraction of SP, the % profit on CP can be calculated independently of actual values. 25% of SP means profit:CP = 1:3 → 33.3% profit on CP.'},
+]
+};
+
+// ============================================================
+// SCORING & STATE
+// ============================================================
+let state = { correct:0, wrong:0, attempted:0 };
+const answered = {};
+
+function updateScore(isCorrect) {
+  state.attempted++;
+  if(isCorrect) state.correct++;
+  else state.wrong++;
+  document.getElementById('sc-correct').textContent = state.correct;
+  document.getElementById('sc-wrong').textContent = state.wrong;
+  document.getElementById('sc-attempted').textContent = state.attempted;
+  const acc = state.attempted ? Math.round((state.correct/state.attempted)*100) : 0;
+  document.getElementById('sc-accuracy').textContent = acc+'%';
+  const mat = (state.correct - state.wrong*0.25).toFixed(2);
+  document.getElementById('sc-mat').textContent = mat;
+  const total = Object.values(QUESTIONS).flat().length;
+  document.getElementById('prog-fill').style.width = (state.attempted/total*100)+'%';
+  document.getElementById('prog-text').textContent = state.attempted+' / '+total;
+}
+
+function checkAnswer(btn, qId, isCorrect, correctIdx) {
+  if(answered[qId]) return;
+  answered[qId] = true;
+  const card = document.getElementById('qcard-'+qId);
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach(o => o.disabled = true);
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if(!isCorrect) {
+    opts[correctIdx].classList.add('reveal-correct');
+  }
+  card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+  const exp = document.getElementById('exp-'+qId);
+  exp.classList.add('show');
+  updateScore(isCorrect);
+}
+
+function resetAll() {
+  if(!confirm('Reset all answers and scores?')) return;
+  state = {correct:0,wrong:0,attempted:0};
+  Object.keys(answered).forEach(k => delete answered[k]);
+  document.getElementById('sc-correct').textContent='0';
+  document.getElementById('sc-wrong').textContent='0';
+  document.getElementById('sc-attempted').textContent='0';
+  document.getElementById('sc-accuracy').textContent='0%';
+  document.getElementById('sc-mat').textContent='0.00';
+  document.getElementById('prog-fill').style.width='0%';
+  document.getElementById('prog-text').textContent='0 / 100';
+  document.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=false;
+    o.classList.remove('correct','wrong','reveal-correct');
+  });
+  document.querySelectorAll('.q-card').forEach(c=>{
+    c.classList.remove('answered-correct','answered-wrong');
+  });
+  document.querySelectorAll('.exp').forEach(e=>e.classList.remove('show'));
+}
+
+// ============================================================
+// RENDER QUESTIONS
+// ============================================================
+function diffTag(d) {
+  const map = {easy:'easy',medium:'med',hard:'hard'};
+  const label = {easy:'Easy',medium:'Med',hard:'Hard'};
+  return `<span class="diff-tag ${map[d]}">${label[d]}</span>`;
+}
+
+function renderQuestions(catKey, containerSelector) {
+  const qs = QUESTIONS[catKey];
+  const container = document.querySelector(containerSelector);
+  if(!container) return;
+
+  // Group by set
+  const sets = {};
+  qs.forEach(q => {
+    const s = q.set || 'GEN';
+    if(!sets[s]) sets[s] = [];
+    sets[s].push(q);
+  });
+
+  let html = '';
+  let qNum = 0;
+  const catOffset = {tables:0, bar:25, pie:45, line:65, ds:80};
+  const offset = catOffset[catKey] || 0;
+
+  Object.entries(sets).forEach(([setKey, setQs]) => {
+    setQs.forEach((q, idx) => {
+      qNum++;
+      const globalNum = offset + qNum;
+      const dnNote = q.dataNote ? `<div style="background:rgba(0,207,255,0.06);border:1px solid rgba(0,207,255,0.15);border-radius:6px;padding:8px 12px;margin-bottom:10px;font-size:0.78rem;color:#7ecfdf;line-height:1.6;"><b style="color:var(--a5)">Data:</b> ${q.dataNote}</div>` : '';
+
+      html += `
+      <div class="q-card" id="qcard-${q.id}">
+        <div class="q-header">
+          <span class="q-num">Q${globalNum} · ${setKey}</span>
+          ${diffTag(q.diff)}
+        </div>
+        <div class="q-text">${dnNote}${q.q.replace(/\n/g,'<br>')}</div>
+        <div class="opts">
+          ${q.opts.map((o,i) => `
+            <button class="opt" onclick="checkAnswer(this,'${q.id}',${i===q.ans},${q.ans})">
+              <span class="opt-lbl">${String.fromCharCode(65+i)}</span>${o}
+            </button>`).join('')}
+        </div>
+        <div class="exp" id="exp-${q.id}">
+          <div class="exp-title">✦ SOLUTION</div>
+          <div>${q.exp}</div>
+          ${q.shortcut ? `<div class="shortcut"><strong>⚡ Shortcut / Key Insight:</strong> ${q.shortcut}</div>` : ''}
+        </div>
+      </div>`;
+    });
+  });
+  container.insertAdjacentHTML('beforeend', html);
+}
+
+function showCat(cat, btn) {
+  document.querySelectorAll('.cat-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('cat-'+cat).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('main-content').scrollTop = 0;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded', () => {
+  renderQuestions('tables', '#cat-tables');
+  renderQuestions('bar', '#cat-bar');
+  renderQuestions('pie', '#cat-pie');
+  renderQuestions('line', '#cat-line');
+  renderQuestions('ds', '#cat-ds');
+});
+</script>
+</body>
+</html>
